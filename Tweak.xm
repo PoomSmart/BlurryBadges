@@ -265,12 +265,17 @@ static void hookBadge(SBIconView *iconView) {
 
 %end
 
+static void clearBadgeBackgroundImage(UIView *bgView) {
+    if ([bgView respondsToSelector:@selector(setImage:)])
+        [(UIImageView *)bgView setImage:nil];
+}
+
 static void initBadgeView(UIView *self) {
     if (self == nil)
         return;
-    SBDarkeningImageView *bgView = [self valueForKey:@"_backgroundView"];
+    UIView *bgView = [self valueForKey:@"_backgroundView"];
     bgView.backgroundColor = nil;
-    bgView.image = nil;
+    clearBadgeBackgroundImage(bgView);
     CGRect defaultFrame = CGRectMake(0, 0, 24, 24);
     UIView *tintView = [[UIView alloc] initWithFrame:defaultFrame];
     tintView.tag = 9597;
@@ -312,8 +317,7 @@ static void initBadgeView(UIView *self) {
 
 - (void)prepareForReuse {
     %orig;
-    SBDarkeningImageView *bgView = [self valueForKey:@"_backgroundView"];
-    bgView.image = nil;
+    clearBadgeBackgroundImage([self valueForKey:@"_backgroundView"]);
     self.dominantColor = nil;
 }
 
@@ -331,8 +335,7 @@ static void initBadgeView(UIView *self) {
 
 - (void)prepareForReuse {
     %orig;
-    SBDarkeningImageView *bgView = [self valueForKey:@"_backgroundView"];
-    bgView.image = nil;
+    clearBadgeBackgroundImage([self valueForKey:@"_backgroundView"]);
     self.dominantColor = nil;
 }
 
@@ -350,8 +353,7 @@ static void initBadgeView(UIView *self) {
 
 - (void)prepareForReuse {
     %orig;
-    SBDarkeningImageView *bgView = [self valueForKey:@"_backgroundView"];
-    bgView.image = nil;
+    clearBadgeBackgroundImage([self valueForKey:@"_backgroundView"]);
     self.dominantColor = nil;
 }
 
